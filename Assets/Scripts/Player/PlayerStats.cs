@@ -185,4 +185,21 @@ public class PlayerStats : MonoBehaviour
         regenCoroutine = null;
     }
 
+
+
+    // BATTERY
+
+
+
+    public void DecreaseBattery(float amount)
+    {
+        currentBattery -= amount;
+        if (currentBattery < 0) currentBattery = 0;
+    }
+
+    public void IncreaseBattery(float amount)
+    {
+        currentBattery += amount;
+        if (currentBattery > maxBattery) currentBattery = maxBattery;
+    }
 }
