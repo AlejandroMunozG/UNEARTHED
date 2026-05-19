@@ -6,13 +6,20 @@ public class PlayerMovement : MonoBehaviour
 {
     private CharacterController controller;
 
+    [Header("Stats Integration")]
+    [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private float staminaDrainRate = 15f;
+    [SerializeField] private float jumpStaminaDrainAmount = 20f;
+
+
     [Header("Movement Speeds")]
     [SerializeField] private float walkSpeed = 4f;
+    [SerializeField] private float sprintSpeed = 7f;
     [SerializeField] private float crouchSpeed = 2f;
     private float currentSpeed;
 
     [Header("Jumping")]
-    [SerializeField] private float jumpHeight = 1.0f; // 1 meter hop. Keep it low for that heavy feel!
+    [SerializeField] private float jumpHeight = 1.0f;
 
     [Header("Gravity & Physics")]
     [SerializeField] private float gravity = -19.62f;
@@ -42,17 +49,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        // sets character controller and sets walk speed
         controller = GetComponent<CharacterController>();
         currentSpeed = walkSpeed;
-
-        // Locks mouse cursor to the center of the game window and hides it
         Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void Update()
     {
-        // 1. Mouse Look Logic (Camera up/down, Player body left/right)
+        //Mouse Look Logic
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
@@ -62,46 +66,61 @@ public class PlayerMovement : MonoBehaviour
         playerCam.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
 
-        // 2. checks ground
+        //Ground Check
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
-
         if (isGrounded && velocity.y < 0)
         {
-            velocity.y = -0.5f; // Keeps him grounded without the violent snap
+            velocity.y = -0.5f;
         }
 
-        // 3. tracks crouch
+        //Track Crouching Input
         if (Input.GetKeyDown(KeyCode.LeftControl)) desiresCrouch = true;
         if (Input.GetKeyUp(KeyCode.LeftControl)) desiresCrouch = false;
 
-        ProcessCrouchGlide();
-
-        // 4. gets directional input
+        //Directional Keyboard Movement
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
-        // starts using that input we got earlier
+        //Are we actually pressing WASD?
+        bool isMoving = (Mathf.Abs(x) > 0.1f || Mathf.Abs(z) > 0.1f);
+
+        //Are we holding Shift, moving, NOT crouching, and having stamina?
+        bool isSprinting = Input.GetKey(KeyCode.LeftShift) && isMoving && !desiresCrouch && playerStats.currentStamina > 0;
+
+        if (isSprinting)
+        {
+            // Drain stamina over time
+            playerStats.DecreaseStamina(staminaDrainRate * Time.deltaTime);
+        }
+
+        //Apply our speeds based on our current state
+        ProcessStanceAndSpeed(isSprinting);
+
+        //Execute horizontal movement
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
 
-        // 5. Jumping Logic
-        // Joe can only jump if he is touching the ground AND not currently crouching
-        if (Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch)
+        //Jumping Logic
+        if (Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch && playerStats.currentStamina >= jumpStaminaDrainAmount)
         {
-            // The physics equation for jumping to a specific height
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            playerStats.DecreaseStamina(jumpStaminaDrainAmount);
         }
 
-        // 6. applies constant gravity and sets movement
+        //Apply Gravity
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
 
-    private void ProcessCrouchGlide()
+    private void ProcessStanceAndSpeed(bool isSprinting)
     {
         float targetHeight = desiresCrouch ? crouchingHeight : standingHeight;
         float targetCameraY = desiresCrouch ? cameraCrouchingY : cameraStandingY;
-        float targetSpeed = desiresCrouch ? crouchSpeed : walkSpeed;
+
+        // Determine the target speed! Crouch overrides sprint.
+        float targetSpeed = walkSpeed;
+        if (desiresCrouch) targetSpeed = crouchSpeed;
+        else if (isSprinting) targetSpeed = sprintSpeed;
 
         float targetCenterY = desiresCrouch ? -0.5f : 0f;
 
@@ -109,7 +128,6 @@ public class PlayerMovement : MonoBehaviour
         controller.height = Mathf.Lerp(controller.height, targetHeight, Time.deltaTime * crouchSmoothSpeed);
         currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, Time.deltaTime * crouchSmoothSpeed);
 
-        // Smoothly glide the physical center of the capsule hitbox
         Vector3 newCenter = controller.center;
         newCenter.y = Mathf.Lerp(newCenter.y, targetCenterY, Time.deltaTime * crouchSmoothSpeed);
         controller.center = newCenter;
