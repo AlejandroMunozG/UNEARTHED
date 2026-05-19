@@ -97,11 +97,6 @@ public class PlayerStats : MonoBehaviour
     private void CheckStressTiers()
     {
         float stressPercent = (currentStress / maxStress) * 100f;
-
-        if (stressPercent >= 75f) Debug.Log("Stress Level 3 (Critical)");
-        else if (stressPercent >= 50f) Debug.Log("Stress Level 2 (High)");
-        else if (stressPercent >= 25f) Debug.Log("Stress Level 1 (Elevated)");
-        else Debug.Log("Stress Level 0 (Normal)");
     }
     //stress decay
     private IEnumerator DecayStressRoutine()
@@ -160,11 +155,6 @@ public class PlayerStats : MonoBehaviour
     {
         //checks % of stamina 
         float staminaPercent = (currentStamina / maxStamina) * 100f;
-
-        if (staminaPercent <= 25f) Debug.Log("Stamina Level 3 (Critical)");
-        else if (staminaPercent <= 50f) Debug.Log("Stamina Level 2 (High)");
-        else if (staminaPercent <= 75f) Debug.Log("Stamina Level 1 (Elevated)");
-        else Debug.Log("Stamina Level 0 (Normal)");
     }
 
     //delay after stamina is decreased
