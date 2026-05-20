@@ -88,4 +88,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fbdc71190b5f4f4b8561659cb9aef57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  x: 0
+  y: 0
+  container:
+    containerName: 
+    columns: 0
+    rows: 0
   hoverColor: {r: 1, g: 1, b: 1, a: 0.3}

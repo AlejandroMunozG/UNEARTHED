@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI; // NEW: We need this to change the image color!
+using UnityEngine.UI;
 
-// NEW: Added IPointerEnterHandler and IPointerExitHandler
 public class InventorySlot_UI : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     private Image slotImage;
@@ -12,27 +11,66 @@ public class InventorySlot_UI : MonoBehaviour, IDropHandler, IPointerEnterHandle
     public InventoryContainer container;
 
     [Header("Hover Settings")]
-    public Color hoverColor = new Color(1f, 1f, 1f, 0.3f); // A light, semi-transparent white highlight
+    public Color hoverColor = new Color(1f, 1f, 1f, 0.3f);
 
     private void Start()
     {
         slotImage = GetComponent<Image>();
-        if (slotImage != null)
+        if (slotImage != null) defaultColor = slotImage.color;
+    }
+
+    public void ColorSlot(bool highlight)
+    {
+        if (slotImage != null) slotImage.color = highlight ? hoverColor : defaultColor;
+    }
+
+    private void HighlightArea(int width, int height, bool highlight)
+    {
+        // Loop through the adjacent squares based on the item's width and height
+        for (int currentY = y; currentY < y + height; currentY++)
         {
-            defaultColor = slotImage.color; // Remember what color it started as
+            for (int currentX = x; currentX < x + width; currentX++)
+            {
+                InventorySlot_UI slot = InventoryUI_Builder.Instance.GetSlotUI(container, currentX, currentY);
+                if (slot != null) slot.ColorSlot(highlight);
+            }
         }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        // Change the color when the mouse touches the square
-        if (slotImage != null) slotImage.color = hoverColor;
+        if (eventData.pointerDrag != null)
+        {
+            InventoryItem_UI draggedItem = eventData.pointerDrag.GetComponent<InventoryItem_UI>();
+            if (draggedItem != null && draggedItem.itemInstance != null)
+            {
+                // Find out how big the footprint should be based on rotation
+                int w = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.height : draggedItem.itemInstance.data.width;
+                int h = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.width : draggedItem.itemInstance.data.height;
+
+                HighlightArea(w, h, true);
+                return;
+            }
+        }
+        // If not dragging anything, just highlight this one slot
+        ColorSlot(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        // Change it back when the mouse leaves
-        if (slotImage != null) slotImage.color = defaultColor;
+        if (eventData.pointerDrag != null)
+        {
+            InventoryItem_UI draggedItem = eventData.pointerDrag.GetComponent<InventoryItem_UI>();
+            if (draggedItem != null && draggedItem.itemInstance != null)
+            {
+                int w = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.height : draggedItem.itemInstance.data.width;
+                int h = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.width : draggedItem.itemInstance.data.height;
+
+                HighlightArea(w, h, false);
+                return;
+            }
+        }
+        ColorSlot(false);
     }
 
     public void OnDrop(PointerEventData eventData)
@@ -41,21 +79,32 @@ public class InventorySlot_UI : MonoBehaviour, IDropHandler, IPointerEnterHandle
         if (droppedObject == null) return;
 
         InventoryItem_UI draggedItem = droppedObject.GetComponent<InventoryItem_UI>();
-        if (draggedItem == null || draggedItem.itemData == null) return;
+        if (draggedItem == null || draggedItem.itemInstance == null) return;
 
-        // 1. Safety: Can we place it here?
-        if (transform.childCount > 0) return;
+        int w = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.height : draggedItem.itemInstance.data.width;
+        int h = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.width : draggedItem.itemInstance.data.height;
 
-        // 2. Perform the Move in the "Brain"
-        InventoryContainer oldContainer = draggedItem.GetComponentInParent<InventorySlot_UI>()?.container;
+        // NEW: Turn off the highlight right as we drop it so it doesn't get stuck!
+        HighlightArea(w, h, false);
 
-        // Ensure we don't null reference if it was dragged from a container
-        if (oldContainer != null)
+        InventorySlot_UI oldSlot = draggedItem.originalParent.GetComponent<InventorySlot_UI>();
+
+        if (oldSlot != null && oldSlot.container != null)
         {
-            InventoryManager.Instance.UpdateItemPosition(draggedItem.itemData, this.x, this.y, this.container, oldContainer);
+            oldSlot.container.EraseItem(draggedItem.itemInstance, oldSlot.x, oldSlot.y, draggedItem.itemInstance.GetWidth(), draggedItem.itemInstance.GetHeight());
         }
 
-        // 3. Update Visuals
+        if (!this.container.CheckFit(this.x, this.y, w, h))
+        {
+            if (oldSlot != null && oldSlot.container != null)
+            {
+                oldSlot.container.PlaceItem(draggedItem.itemInstance, oldSlot.x, oldSlot.y, draggedItem.itemInstance.GetWidth(), draggedItem.itemInstance.GetHeight());
+            }
+            return;
+        }
+
+        draggedItem.itemInstance.isRotated = draggedItem.isVisuallyRotated;
+        this.container.PlaceItem(draggedItem.itemInstance, this.x, this.y, w, h);
         draggedItem.originalParent = transform;
     }
 }

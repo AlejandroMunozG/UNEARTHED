@@ -5,15 +5,18 @@ using UnityEngine.EventSystems;
 public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [HideInInspector] public Transform originalParent;
-    public ItemData itemData;
+
+    // THE UPGRADE: Holds the memory instance
+    public InventoryItemInstance itemInstance;
+
     private CanvasGroup canvasGroup;
-    private bool isDragging = false; // Track if we are holding it
+    private bool isDragging = false;
     public Transform iconContainer;
 
-    // Track the current rotation
-    private bool isRotated = false;
+    // Track visual rotation during dragging
+    public bool isVisuallyRotated = false;
 
-    private void Start()
+    private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
         if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
@@ -21,33 +24,26 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
     private void Update()
     {
-        // Only allow rotation if we are currently dragging the item
         if (isDragging && Input.GetKeyDown(KeyCode.R))
         {
-            RotateItem();
+            RotateVisuals();
         }
     }
 
-    private void RotateItem()
+    private void RotateVisuals()
     {
-        // 1. Swap dimensions on the Logic Box (The Parent)
+        isVisuallyRotated = !isVisuallyRotated;
+
         RectTransform rect = GetComponent<RectTransform>();
         Vector2 currentSize = rect.sizeDelta;
-
-        // Swap width and height
         rect.sizeDelta = new Vector2(currentSize.y, currentSize.x);
 
-        // 2. Rotate ONLY the visual child (The IconContainer)
-        if (iconContainer != null)
-        {
-            // Add 90 degrees to whatever the current rotation is
-            iconContainer.Rotate(0, 0, -90);
-        }
+        if (iconContainer != null) iconContainer.Rotate(0, 0, -90);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        isDragging = true; // Start listening for 'R'
+        isDragging = true;
         originalParent = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
@@ -61,7 +57,7 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        isDragging = false; // Stop listening for 'R'
+        isDragging = false;
         canvasGroup.blocksRaycasts = true;
         transform.SetParent(originalParent);
         GetComponent<RectTransform>().anchoredPosition = Vector2.zero;

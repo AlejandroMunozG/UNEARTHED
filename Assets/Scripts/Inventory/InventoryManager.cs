@@ -42,7 +42,7 @@ public class InventoryManager : MonoBehaviour
         allContainers.Add(smallBox3);
     }
 
-    public bool AddItem(ItemData item)
+    public bool AddItem(InventoryItemInstance item)
     {
         foreach (InventoryContainer container in allContainers)
         {
@@ -52,20 +52,7 @@ public class InventoryManager : MonoBehaviour
             }
         }
 
-        Debug.Log("Inventory space full! Cannot pick up " + item.itemName);
         return false;
-    }
-
-    public void UpdateItemPosition(ItemData item, int newX, int newY, InventoryContainer newContainer, InventoryContainer oldContainer)
-    {
-        // 1. Remove from old
-        oldContainer.RemoveItem(item);
-
-        // 2. Add to new
-        newContainer.PlaceItem(item, newX, newY);
-
-        // 3. Refresh UI
-        InventoryUI_Builder.Instance.RefreshAllUI();
     }
 
 }

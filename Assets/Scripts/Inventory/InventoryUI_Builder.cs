@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,7 +14,7 @@ public class InventoryUI_Builder : MonoBehaviour
     [Header("Item Picture Prefab")]
     public GameObject itemIconPrefab;
 
-    [Header("UI Panels (With Grid Layout Groups)")]
+    [Header("UI Panels")]
     public Transform mainBoxUIPanel;
     public Transform smallBox1UIPanel;
     public Transform smallBox2UIPanel;
@@ -30,7 +29,6 @@ public class InventoryUI_Builder : MonoBehaviour
     private GameObject[,] quickSlot1UISlots;
     private GameObject[,] quickSlot2UISlots;
 
-    // THE FIX: A lock to ensure we only build the grids once!
     private bool hasBuiltGrids = false;
 
     private void Awake()
@@ -58,13 +56,21 @@ public class InventoryUI_Builder : MonoBehaviour
         }
 
         GameObject[,] generatedSlots = new GameObject[containerData.columns, containerData.rows];
-
         for (int y = 0; y < containerData.rows; y++)
         {
             for (int x = 0; x < containerData.columns; x++)
             {
                 GameObject newSlot = Instantiate(slotPrefab, uiPanel);
                 generatedSlots[x, y] = newSlot;
+
+                // THE CRITICAL FIX: Tell EVERY slot its identity right when it's born!
+                InventorySlot_UI slotScript = newSlot.GetComponent<InventorySlot_UI>();
+                if (slotScript != null)
+                {
+                    slotScript.x = x;
+                    slotScript.y = y;
+                    slotScript.container = containerData;
+                }
             }
         }
         return generatedSlots;
@@ -72,7 +78,6 @@ public class InventoryUI_Builder : MonoBehaviour
 
     public void RefreshAllUI()
     {
-        // THE FIX: Build the grids the exact millisecond the backpack opens for the first time
         if (!hasBuiltGrids)
         {
             BuildAllBackgroundGrids();
@@ -86,51 +91,59 @@ public class InventoryUI_Builder : MonoBehaviour
         DrawItems(InventoryManager.Instance.quickSlot1, quickSlot1UISlots, quickSlot1UIPanel.GetComponent<GridLayoutGroup>());
         DrawItems(InventoryManager.Instance.quickSlot2, quickSlot2UISlots, quickSlot2UIPanel.GetComponent<GridLayoutGroup>());
     }
+    public InventorySlot_UI GetSlotUI(InventoryContainer container, int x, int y)
+    {
+        // Safety check to make sure we don't look outside the grid
+        if (container == null || x < 0 || y < 0 || x >= container.columns || y >= container.rows) return null;
+
+        if (container == InventoryManager.Instance.mainBox) return mainBoxUISlots[x, y].GetComponent<InventorySlot_UI>();
+        if (container == InventoryManager.Instance.smallBox1) return smallBox1UISlots[x, y].GetComponent<InventorySlot_UI>();
+        if (container == InventoryManager.Instance.smallBox2) return smallBox2UISlots[x, y].GetComponent<InventorySlot_UI>();
+        if (container == InventoryManager.Instance.smallBox3) return smallBox3UISlots[x, y].GetComponent<InventorySlot_UI>();
+        if (container == InventoryManager.Instance.quickSlot1) return quickSlot1UISlots[x, y].GetComponent<InventorySlot_UI>();
+        if (container == InventoryManager.Instance.quickSlot2) return quickSlot2UISlots[x, y].GetComponent<InventorySlot_UI>();
+
+        return null;
+    }
 
     private void DrawItems(InventoryContainer container, GameObject[,] uiSlots, GridLayoutGroup layout)
     {
         foreach (Transform slot in layout.transform)
         {
-            foreach (Transform child in slot)
-            {
-                Destroy(child.gameObject);
-            }
+            foreach (Transform child in slot) Destroy(child.gameObject);
         }
 
-        List<ItemData> drawnItems = new List<ItemData>();
+        List<InventoryItemInstance> drawnItems = new List<InventoryItemInstance>();
 
         for (int y = 0; y < container.rows; y++)
         {
             for (int x = 0; x < container.columns; x++)
             {
-                ItemData item = container.grid[x, y];
+                InventoryItemInstance item = container.grid[x, y];
 
                 if (item != null && !drawnItems.Contains(item))
                 {
                     drawnItems.Add(item);
 
                     GameObject iconObj = Instantiate(itemIconPrefab, uiSlots[x, y].transform);
-
                     InventoryItem_UI itemUI = iconObj.GetComponent<InventoryItem_UI>();
+
                     if (itemUI != null)
                     {
-                        itemUI.itemData = item;
-                        // CRITICAL: Tell the slot who it is so it can report back to the manager
-                        InventorySlot_UI slotUI = uiSlots[x, y].GetComponent<InventorySlot_UI>();
-                        if (slotUI != null)
+                        itemUI.itemInstance = item;
+                        itemUI.isVisuallyRotated = item.isRotated;
+
+                        if (item.isRotated && itemUI.iconContainer != null)
                         {
-                            slotUI.x = x;
-                            slotUI.y = y;
-                            slotUI.container = container;
+                            itemUI.iconContainer.localRotation = Quaternion.Euler(0, 0, -90);
                         }
                     }
 
-                    iconObj.GetComponent<Image>().sprite = item.itemIcon;
+                    iconObj.GetComponent<Image>().sprite = item.data.itemIcon;
 
                     RectTransform rect = iconObj.GetComponent<RectTransform>();
-
-                    float width = (item.width * layout.cellSize.x) + ((item.width - 1) * layout.spacing.x);
-                    float height = (item.height * layout.cellSize.y) + ((item.height - 1) * layout.spacing.y);
+                    float width = (item.GetWidth() * layout.cellSize.x) + ((item.GetWidth() - 1) * layout.spacing.x);
+                    float height = (item.GetHeight() * layout.cellSize.y) + ((item.GetHeight() - 1) * layout.spacing.y);
 
                     rect.sizeDelta = new Vector2(width, height);
                     rect.anchoredPosition = Vector2.zero;
