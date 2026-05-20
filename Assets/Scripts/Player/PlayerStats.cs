@@ -14,6 +14,10 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private float stressDecayDelay = 4.0f; 
     [SerializeField] private float stressDecayRate = 10f; 
     private Coroutine stressCoroutine;
+    [SerializeField] private float highStressThreshold = 90f; 
+    [SerializeField] private float timeBeforeStressDamage = 5f; 
+    [SerializeField] private float stressDamagePerSecond = 1f;
+    private Coroutine stressDamageCoroutine;
 
     [Header("Stamina Settings")]
     public float maxStamina = 100f;
@@ -97,7 +101,41 @@ public class PlayerStats : MonoBehaviour
     private void CheckStressTiers()
     {
         float stressPercent = (currentStress / maxStress) * 100f;
+
+        
+        if (stressPercent >= highStressThreshold && stressDamageCoroutine == null)
+        {
+            stressDamageCoroutine = StartCoroutine(StressDamageRoutine());
+            Debug.Log("Heart rate spiking! Take cover before you take damage!");
+        }
+        
+        else if (stressPercent < highStressThreshold && stressDamageCoroutine != null)
+        {
+            StopCoroutine(stressDamageCoroutine);
+            stressDamageCoroutine = null;
+            Debug.Log("Stress returning to safe levels.");
+        }
     }
+
+    private IEnumerator StressDamageRoutine()
+    {
+        
+        yield return new WaitForSeconds(timeBeforeStressDamage);
+
+        
+        while ((currentStress / maxStress) * 100f >= highStressThreshold)
+        {
+            
+            DecreaseHealth(stressDamagePerSecond * Time.deltaTime);
+
+            
+            yield return null;
+        }
+
+        
+        stressDamageCoroutine = null;
+    }
+
     //stress decay
     private IEnumerator DecayStressRoutine()
     {

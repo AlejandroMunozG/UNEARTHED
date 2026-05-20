@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6028671acafa1fb4a9a6031dceb3ebfd, type: 3}
+  m_Name: Whiskey
+  m_EditorClassIdentifier: 
+  itemName: Whiskey
+  itemIcon: {fileID: 21300000, guid: 4298ad89fbf4c0d418a3fab2c73f1c3f, type: 3}
+  description: '- - - Whiskey - - -
+
+    + Stress Decrease
+
+    - Health Decrease'
+  objectPrefab: {fileID: 3696880598143725066, guid: 5e09736d2a5ff554b8cbb99cd377b472,
+    type: 3}
+  isStackable: 1
+  maxStack: 5
+  width: 1
+  height: 2

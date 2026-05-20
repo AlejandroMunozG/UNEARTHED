@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro; // 1. We need this to talk to TextMeshPro UI!
+using TMPro;
 
 public class PlayerInteract : MonoBehaviour
 {
@@ -10,28 +10,76 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private KeyCode interactKey = KeyCode.E;
 
+    [Header("Hold-to-Consume Settings")]
+    [SerializeField] private float timeToHold = 1.0f; // How many seconds to hold 'E'
+    private float currentHoldTimer = 0f;
+    private bool isHolding = false;
+
     [Header("UI")]
-    [SerializeField] private TextMeshProUGUI interactText; // 2. Drag your UI Text here
+    [SerializeField] private TextMeshProUGUI interactText;
 
     private Interactable currentTarget;
+    private GenericItem consumableTarget; // Remembers if the target is a consumable
 
     private void Start()
     {
-        // Make sure the text is completely blank when the game starts
         if (interactText != null) interactText.text = "";
     }
 
     private void Update()
     {
         LookForItems();
+        HandleInteraction();
+    }
 
-        if (Input.GetKeyDown(interactKey) && currentTarget != null)
+    private void HandleInteraction()
+    {
+        if (currentTarget == null) return;
+
+        // 1. The moment you press the key down
+        if (Input.GetKeyDown(interactKey))
         {
-            currentTarget.PickUp();
-            currentTarget = null;
+            if (consumableTarget != null)
+            {
+                // It's a consumable! Start the hold timer.
+                isHolding = true;
+                currentHoldTimer = 0f;
+            }
+            else
+            {
+                // It's a normal item (like a flashlight). Pick it up instantly!
+                currentTarget.PickUp();
+                ClearTarget();
+            }
+        }
 
-            // 3. Clear the text immediately after picking it up!
-            if (interactText != null) interactText.text = "";
+        // 2. While you are holding the key down (Only applies to consumables)
+        if (Input.GetKey(interactKey) && isHolding)
+        {
+            currentHoldTimer += Time.deltaTime;
+
+            // If you hold it long enough, USE IT!
+            if (currentHoldTimer >= timeToHold)
+            {
+                Debug.Log("Item Consumed from floor!");
+                consumableTarget.UseItem(); // Triggers the GenericItem script
+                ClearTarget();
+            }
+        }
+
+        // 3. If you let go of the key early (Only applies to consumables)
+        if (Input.GetKeyUp(interactKey) && isHolding)
+        {
+            isHolding = false;
+
+            // If you didn't hold it long enough, pick it up instead
+            if (currentHoldTimer < timeToHold)
+            {
+                currentTarget.PickUp();
+                ClearTarget();
+            }
+
+            currentHoldTimer = 0f;
         }
     }
 
@@ -49,12 +97,21 @@ public class PlayerInteract : MonoBehaviour
                 if (currentTarget != interactable)
                 {
                     currentTarget = interactable;
-                    Debug.Log("Press 'E' to pick up: " + currentTarget.itemData.itemName);
 
-                    // 4. Update the actual UI text on the screen
+                    // Check if this interactable is also a consumable item
+                    consumableTarget = currentTarget.GetComponent<GenericItem>();
+
                     if (interactText != null)
                     {
-                        interactText.text = "Press 'E' to pick up: " + currentTarget.itemData.itemName;
+                        // Dynamically change the UI text!
+                        if (consumableTarget != null)
+                        {
+                            interactText.text = "Press 'E' to Pick Up | Hold 'E' to Consume: " + currentTarget.itemData.itemName;
+                        }
+                        else
+                        {
+                            interactText.text = "Press 'E' to Pick Up: " + currentTarget.itemData.itemName;
+                        }
                     }
                 }
             }
@@ -69,13 +126,15 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
-    // A handy helper function to keep the code clean
     private void ClearTarget()
     {
         if (currentTarget != null)
         {
             currentTarget = null;
-            if (interactText != null) interactText.text = ""; // Erase the text when looking away
+            consumableTarget = null;
+            isHolding = false;
+            currentHoldTimer = 0f;
+            if (interactText != null) interactText.text = "";
         }
     }
 }

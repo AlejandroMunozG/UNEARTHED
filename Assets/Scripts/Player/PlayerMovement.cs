@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jumping")]
     [SerializeField] private float jumpHeight = 1.0f;
+    [SerializeField] private float tiredJumpHeight = 1.0f;
 
     [Header("Gravity & Physics")]
     [SerializeField] private float gravity = -19.62f;
@@ -101,9 +102,21 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(move * currentSpeed * Time.deltaTime);
 
         //Jumping Logic
-        if (Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch && playerStats.currentStamina >= jumpStaminaDrainAmount)
+        if (Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch)
         {
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            // Check if we have enough stamina for a full jump
+            if (playerStats.currentStamina >= jumpStaminaDrainAmount)
+            {
+                velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            }
+            else
+            {
+                // Not enough stamina: do the tired jump instead
+                velocity.y = Mathf.Sqrt(tiredJumpHeight * -2f * gravity);
+            }
+
+            // Drain stamina no matter which jump we did!
+            // This ensures stamina drops, stays at 0, and resets the regen timer.
             playerStats.DecreaseStamina(jumpStaminaDrainAmount);
         }
 
