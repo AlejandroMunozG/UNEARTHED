@@ -21,6 +21,7 @@ MonoBehaviour:
     + Stamina'
   objectPrefab: {fileID: 3696880598143725066, guid: 5b8b2665ff7ad834fa08dab67a360e2a,
     type: 3}
+  isConsumable: 1
   isStackable: 1
   maxStack: 5
   width: 1

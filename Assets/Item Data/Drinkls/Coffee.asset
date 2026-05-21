@@ -19,7 +19,9 @@ MonoBehaviour:
     + Health
 
     - Stress'
-  objectPrefab: {fileID: 0}
+  objectPrefab: {fileID: 3696880598143725066, guid: 5c257f5f673192c45a15a98f20910250,
+    type: 3}
+  isConsumable: 1
   isStackable: 1
   maxStack: 5
   width: 1

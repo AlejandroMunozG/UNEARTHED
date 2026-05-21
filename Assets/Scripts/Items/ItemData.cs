@@ -1,8 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName ="New Item Data", menuName ="Inventory/Item")]
+[CreateAssetMenu(fileName = "New Item Data", menuName = "Inventory/Item")]
 public class ItemData : ScriptableObject
 {
     [Header("Item Info")]
@@ -15,10 +13,12 @@ public class ItemData : ScriptableObject
     [Header("In-Game Object")]
     public GameObject objectPrefab;
 
+    [Header("Action Settings")]
+    public bool isConsumable = false;
+
     [Header("Inventory Settings & Grid Dimensions")]
     public bool isStackable = false;
     public int maxStack = 1;
     public int width = 1;
     public int height = 1;
-
 }

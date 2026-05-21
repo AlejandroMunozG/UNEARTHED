@@ -1,22 +1,24 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using TMPro;
 
-public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     [HideInInspector] public Transform originalParent;
-
-    // THE UPGRADE: Holds the memory instance
     public InventoryItemInstance itemInstance;
 
     private CanvasGroup canvasGroup;
     private bool isDragging = false;
     public Transform iconContainer;
+
+    public bool isVisuallyRotated = false;
+
+    [Header("UI References")]
     public TextMeshProUGUI stackText;
 
-    // Track visual rotation during dragging
-    public bool isVisuallyRotated = false;
+    [Header("Custom Controls")]
+    public PointerEventData.InputButton actionButton = PointerEventData.InputButton.Right;
 
     private void Awake()
     {
@@ -36,7 +38,6 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     {
         if (stackText != null)
         {
-            // Only show the number if it's stackable and we have more than 1
             if (itemInstance.data.isStackable && itemInstance.currentStack > 1)
             {
                 stackText.gameObject.SetActive(true);
@@ -44,11 +45,10 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             }
             else
             {
-                stackText.gameObject.SetActive(false); // Hide the text if it's just 1 item
+                stackText.gameObject.SetActive(false);
             }
         }
     }
-
 
     private void RotateVisuals()
     {
@@ -81,5 +81,17 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         canvasGroup.blocksRaycasts = true;
         transform.SetParent(originalParent);
         GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == actionButton)
+        {
+            InventoryContainer myContainer = GetComponentInParent<InventorySlot_UI>().container;
+            if (InventoryContextMenu.Instance != null)
+            {
+                InventoryContextMenu.Instance.OpenMenu(itemInstance, myContainer, Input.mousePosition);
+            }
+        }
     }
 }

@@ -21,6 +21,7 @@ MonoBehaviour:
     - Health Decrease'
   objectPrefab: {fileID: 3696880598143725066, guid: 5e09736d2a5ff554b8cbb99cd377b472,
     type: 3}
+  isConsumable: 1
   isStackable: 1
   maxStack: 5
   width: 1

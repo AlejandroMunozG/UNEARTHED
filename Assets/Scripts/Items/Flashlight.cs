@@ -11,7 +11,7 @@ public class Flashlight : MonoBehaviour
     [SerializeField] private KeyCode toggleKey = KeyCode.F;
 
     [Header("State (For the Code to Read)")]
-    public bool isEquipped = false; // THE LOCK: Must be true for Joe to use it!
+    public bool isEquipped = false; // THE LOCK: Must be true for the player to use it!
 
     private bool isLightOn = false;
 
@@ -29,7 +29,7 @@ public class Flashlight : MonoBehaviour
 
     private void Update()
     {
-        // 1. THE FIX: If the flashlight is sitting on the floor, stop right here.
+        // 1. If the flashlight is sitting on the floor, stop right here.
         // Don't listen to the 'F' key, and don't drain the battery!
         if (!isEquipped) return;
 
@@ -73,5 +73,11 @@ public class Flashlight : MonoBehaviour
         {
             TurnOff();
         }
+    }
+
+    // This catches the SendMessage from the InventoryManager!
+    public void SetEquiped(bool state)
+    {
+        isEquipped = state; // FIXED: Now it matches the variable at the top perfectly!
     }
 }

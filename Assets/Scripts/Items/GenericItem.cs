@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,7 +15,7 @@ public class GenericItem : MonoBehaviour
     public struct itemEffect
     {
         public StatType statToChange;
-        public float amount; // You can type positive or negative numbers in the inspector!
+        public float amount;
     }
 
     [Header("Item Effects")]
@@ -34,6 +33,12 @@ public class GenericItem : MonoBehaviour
 
     public void UseItem()
     {
+        // FIX: Find the stats right when we use the item, in case Start() was skipped by the Quick Slot!
+        if (playerStats == null)
+        {
+            playerStats = FindObjectOfType<PlayerStats>();
+        }
+
         foreach (itemEffect effect in effects)
         {
             ApplyEffect(effect);
@@ -45,11 +50,8 @@ public class GenericItem : MonoBehaviour
 
     private void ApplyEffect(itemEffect effect)
     {
-        // If the amount is 0, skip it to save processing power
         if (effect.amount == 0) return;
 
-        // Mathf.Abs turns a negative number (like -20) into a positive number (20)
-        // We do this so your Decrease functions subtract correctly!
         float absoluteAmount = Mathf.Abs(effect.amount);
 
         switch (effect.statToChange)
@@ -73,15 +75,6 @@ public class GenericItem : MonoBehaviour
                 if (effect.amount > 0) playerStats.IncreaseBattery(absoluteAmount);
                 else playerStats.DecreaseBattery(absoluteAmount);
                 break;
-        }
-    }
-
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            UseItem();
         }
     }
 }
