@@ -17,6 +17,31 @@ public class InventoryContainer
 
     public bool TryAddItem(InventoryItemInstance item)
     {
+        // 1. STACKING CHECK: Try to find an existing stack first
+        if (item.data.isStackable)
+        {
+            // Scan the grid for an item of the exact same type
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
+                {
+                    InventoryItemInstance gridItem = grid[x, y];
+
+                    // Did we find a match?
+                    if (gridItem != null && gridItem.data == item.data)
+                    {
+                        // Is there still room in this stack?
+                        if (gridItem.currentStack < gridItem.data.maxStack)
+                        {
+                            gridItem.currentStack++; // Add it to the pile!
+                            return true; // Successfully picked up without taking new space
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. EMPTY SPOT CHECK: If not stackable, or if all existing stacks are full, find a new spot
         for (int y = 0; y < rows; y++)
         {
             for (int x = 0; x < columns; x++)
@@ -28,7 +53,8 @@ public class InventoryContainer
                 }
             }
         }
-        return false;
+
+        return false; // Backpack is completely full
     }
 
     public bool CheckFit(int startX, int startY, int itemWidth, int itemHeight)

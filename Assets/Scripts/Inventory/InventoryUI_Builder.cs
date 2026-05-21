@@ -133,6 +133,8 @@ public class InventoryUI_Builder : MonoBehaviour
                         itemUI.itemInstance = item;
                         itemUI.isVisuallyRotated = item.isRotated;
 
+                        itemUI.UpdateStackDisplay();
+
                         if (item.isRotated && itemUI.iconContainer != null)
                         {
                             itemUI.iconContainer.localRotation = Quaternion.Euler(0, 0, -90);

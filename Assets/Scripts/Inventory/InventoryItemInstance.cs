@@ -6,14 +6,16 @@ public class InventoryItemInstance
     public ItemData data;
     public bool isRotated;
 
-    // Constructor: This is called the moment you pick an item up off the floor
+    // NEW: Track how many of this item are currently in the pile!
+    public int currentStack;
+
     public InventoryItemInstance(ItemData itemData)
     {
         data = itemData;
-        isRotated = false; // Always starts upright
+        isRotated = false;
+        currentStack = 1; // It always starts as a stack of 1 when picked up
     }
 
-    // Smart getters that automatically calculate the real size based on rotation!
     public int GetWidth()
     {
         return isRotated ? data.height : data.width;

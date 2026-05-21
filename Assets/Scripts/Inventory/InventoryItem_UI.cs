@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -12,6 +13,7 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private CanvasGroup canvasGroup;
     private bool isDragging = false;
     public Transform iconContainer;
+    public TextMeshProUGUI stackText;
 
     // Track visual rotation during dragging
     public bool isVisuallyRotated = false;
@@ -29,6 +31,24 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             RotateVisuals();
         }
     }
+
+    public void UpdateStackDisplay()
+    {
+        if (stackText != null)
+        {
+            // Only show the number if it's stackable and we have more than 1
+            if (itemInstance.data.isStackable && itemInstance.currentStack > 1)
+            {
+                stackText.gameObject.SetActive(true);
+                stackText.text = itemInstance.currentStack.ToString();
+            }
+            else
+            {
+                stackText.gameObject.SetActive(false); // Hide the text if it's just 1 item
+            }
+        }
+    }
+
 
     private void RotateVisuals()
     {
