@@ -65,6 +65,9 @@ public class RangedWeapon : MonoBehaviour
         // 1. Handle Aiming (Right Click)
         isAiming = Input.GetButton("Fire2");
 
+        // ADD THIS NEW LINE: Tell the sway script we are aiming!
+        if (weaponSway != null) weaponSway.isAiming = isAiming;
+
         // 2. Handle Holding Breath (Shift while aiming)
         if (isAiming && Input.GetKey(KeyCode.LeftShift) && playerStats.currentStamina > 0)
         {
@@ -151,7 +154,12 @@ public class RangedWeapon : MonoBehaviour
             // THE FIX: Use the new playerMovementScript and the canMove boolean!
             if (playerMovementScript != null) playerMovementScript.canMove = true;
 
-            if (weaponSway != null) weaponSway.isHoldingBreath = false;
+            // Inside the SetEquiped(!state) reset block:
+            if (weaponSway != null)
+            {
+                weaponSway.isHoldingBreath = false;
+                weaponSway.isAiming = false; // Add this line!
+            }
 
             // Instantly snap the camera back to normal so it doesn't get stuck zoomed in!
             if (playerCamera != null) playerCamera.fieldOfView = normalFOV;

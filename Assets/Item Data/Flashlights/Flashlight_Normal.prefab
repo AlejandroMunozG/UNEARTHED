@@ -112,7 +112,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2173548418131723024}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -234,6 +234,14 @@ MonoBehaviour:
   lightSource: {fileID: 2798702707474708609}
   batterDrain: 2
   toggleKey: 102
+  hipPosition: {x: 0, y: 0, z: 0}
+  focusPosition: {x: -0.25, y: 0, z: 0}
+  focusSpeed: 10
+  normalSpotAngle: 60
+  focusSpotAngle: 30
+  normalIntensity: 2
+  focusIntensity: 4
+  isEquipped: 0
 --- !u!65 &5240861511259024501
 BoxCollider:
   m_ObjectHideFlags: 0

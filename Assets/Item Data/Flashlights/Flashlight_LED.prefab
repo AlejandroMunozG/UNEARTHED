@@ -151,6 +151,14 @@ MonoBehaviour:
   lightSource: {fileID: 487024380830293349}
   batterDrain: 2
   toggleKey: 102
+  hipPosition: {x: 0, y: 0, z: 0}
+  focusPosition: {x: -0.25, y: 0, z: 0}
+  focusSpeed: 10
+  normalSpotAngle: 60
+  focusSpotAngle: 30
+  normalIntensity: 2
+  focusIntensity: 4
+  isEquipped: 0
 --- !u!65 &6675374054454774583
 BoxCollider:
   m_ObjectHideFlags: 0
