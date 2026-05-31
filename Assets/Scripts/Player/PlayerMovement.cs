@@ -6,11 +6,13 @@ public class PlayerMovement : MonoBehaviour
 {
     private CharacterController controller;
 
+    [Header("State")]
+    public bool canMove = true; // THE NEW LOCK: Controls WASD and Jumping!
+
     [Header("Stats Integration")]
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private float staminaDrainRate = 15f;
     [SerializeField] private float jumpStaminaDrainAmount = 20f;
-
 
     [Header("Movement Speeds")]
     [SerializeField] private float walkSpeed = 4f;
@@ -57,7 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        //Mouse Look Logic
+        // 1. Mouse Look Logic (ALWAYS RUNS)
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
@@ -67,26 +69,32 @@ public class PlayerMovement : MonoBehaviour
         playerCam.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
 
-        //Ground Check
+        // 2. Ground Check (ALWAYS RUNS)
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
         if (isGrounded && velocity.y < 0)
         {
             velocity.y = -0.5f;
         }
 
-        //Track Crouching Input
-        if (Input.GetKeyDown(KeyCode.LeftControl)) desiresCrouch = true;
-        if (Input.GetKeyUp(KeyCode.LeftControl)) desiresCrouch = false;
+        // 3. Directional Keyboard Movement (LOCKED BY CANMOVE)
+        float x = 0f;
+        float z = 0f;
 
-        //Directional Keyboard Movement
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
+        if (canMove)
+        {
+            // Track Crouching Input
+            if (Input.GetKeyDown(KeyCode.LeftControl)) desiresCrouch = true;
+            if (Input.GetKeyUp(KeyCode.LeftControl)) desiresCrouch = false;
 
-        //Are we actually pressing WASD?
+            x = Input.GetAxis("Horizontal");
+            z = Input.GetAxis("Vertical");
+        }
+
+        // Are we actually pressing WASD?
         bool isMoving = (Mathf.Abs(x) > 0.1f || Mathf.Abs(z) > 0.1f);
 
-        //Are we holding Shift, moving, NOT crouching, and having stamina?
-        bool isSprinting = Input.GetKey(KeyCode.LeftShift) && isMoving && !desiresCrouch && playerStats.currentStamina > 0;
+        // Are we holding Shift, moving, NOT crouching, and having stamina?
+        bool isSprinting = canMove && Input.GetKey(KeyCode.LeftShift) && isMoving && !desiresCrouch && playerStats.currentStamina > 0;
 
         if (isSprinting)
         {
@@ -94,15 +102,15 @@ public class PlayerMovement : MonoBehaviour
             playerStats.DecreaseStamina(staminaDrainRate * Time.deltaTime);
         }
 
-        //Apply our speeds based on our current state
+        // Apply our speeds based on our current state
         ProcessStanceAndSpeed(isSprinting);
 
-        //Execute horizontal movement
+        // Execute horizontal movement
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
 
-        //Jumping Logic
-        if (Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch)
+        // 4. Jumping Logic (LOCKED BY CANMOVE)
+        if (canMove && Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch)
         {
             // Check if we have enough stamina for a full jump
             if (playerStats.currentStamina >= jumpStaminaDrainAmount)
@@ -116,11 +124,10 @@ public class PlayerMovement : MonoBehaviour
             }
 
             // Drain stamina no matter which jump we did!
-            // This ensures stamina drops, stays at 0, and resets the regen timer.
             playerStats.DecreaseStamina(jumpStaminaDrainAmount);
         }
 
-        //Apply Gravity
+        // 5. Apply Gravity (ALWAYS RUNS)
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }

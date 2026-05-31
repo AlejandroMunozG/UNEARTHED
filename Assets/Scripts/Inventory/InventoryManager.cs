@@ -22,7 +22,7 @@ public class InventoryManager : MonoBehaviour
     public Transform playerDropPoint;
 
     private GameObject currentlyEquippedModel;
-    private InventoryItemInstance currentlyEquippedItem;
+    public InventoryItemInstance currentlyEquippedItem;
 
     // Master list to check all boxes are in order
     private List<InventoryContainer> allContainers = new List<InventoryContainer>();
@@ -109,6 +109,22 @@ public class InventoryManager : MonoBehaviour
 
         Debug.Log("Equipped: " + item.data.itemName);
     }
+
+    // --- 2.5 UNEQUIPPING ---
+    public void UnequipItem()
+    {
+        // Destroy the physical model in the player's hand
+        if (currentlyEquippedModel != null)
+        {
+            Destroy(currentlyEquippedModel);
+        }
+
+        // Wipe the memory of the equipped item
+        currentlyEquippedItem = null;
+
+        Debug.Log("Item Unequipped!");
+    }
+
 
     // --- 3. CONSUMING ---
     public void ConsumeItem(InventoryItemInstance item, InventoryContainer container)

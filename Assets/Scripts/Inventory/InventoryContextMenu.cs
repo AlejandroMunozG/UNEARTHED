@@ -22,7 +22,23 @@ public class InventoryContextMenu : MonoBehaviour
         selectedItem = item;
         selectedContainer = container;
 
-        actionButtonText.text = item.data.isConsumable ? "Use" : "Equip";
+        // SMART TEXT LOGIC
+        if (item.data.isConsumable)
+        {
+            actionButtonText.text = "Use";
+        }
+        else
+        {
+            // Is the item we clicked on the EXACT same item we are currently holding?
+            if (item == InventoryManager.Instance.currentlyEquippedItem)
+            {
+                actionButtonText.text = "Unequip";
+            }
+            else
+            {
+                actionButtonText.text = "Equip";
+            }
+        }
 
         menuPanel.transform.position = mousePosition;
         menuPanel.SetActive(true);
@@ -31,9 +47,21 @@ public class InventoryContextMenu : MonoBehaviour
     public void Button_Action()
     {
         if (selectedItem.data.isConsumable)
+        {
             InventoryManager.Instance.ConsumeItem(selectedItem, selectedContainer);
+        }
         else
-            InventoryManager.Instance.EquipItem(selectedItem);
+        {
+            // NEW: Check if the button is acting as an Unequip or Equip button!
+            if (selectedItem == InventoryManager.Instance.currentlyEquippedItem)
+            {
+                InventoryManager.Instance.UnequipItem();
+            }
+            else
+            {
+                InventoryManager.Instance.EquipItem(selectedItem);
+            }
+        }
 
         menuPanel.SetActive(false);
     }
