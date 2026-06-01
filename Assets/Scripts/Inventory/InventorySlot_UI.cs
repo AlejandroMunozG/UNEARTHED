@@ -13,6 +13,8 @@ public class InventorySlot_UI : MonoBehaviour, IDropHandler, IPointerEnterHandle
     [Header("Hover Settings")]
     public Color hoverColor = new Color(1f, 1f, 1f, 0.3f);
 
+    public GameObject highlightOutline; // Drag your outline object here in the Inspector
+
     private void Start()
     {
         slotImage = GetComponent<Image>();
@@ -84,7 +86,7 @@ public class InventorySlot_UI : MonoBehaviour, IDropHandler, IPointerEnterHandle
         int w = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.height : draggedItem.itemInstance.data.width;
         int h = draggedItem.isVisuallyRotated ? draggedItem.itemInstance.data.width : draggedItem.itemInstance.data.height;
 
-        // NEW: Turn off the highlight right as we drop it so it doesn't get stuck!
+        // Turn off the highlight right as we drop it so it doesn't get stuck!
         HighlightArea(w, h, false);
 
         InventorySlot_UI oldSlot = draggedItem.originalParent.GetComponent<InventorySlot_UI>();
@@ -106,5 +108,14 @@ public class InventorySlot_UI : MonoBehaviour, IDropHandler, IPointerEnterHandle
         draggedItem.itemInstance.isRotated = draggedItem.isVisuallyRotated;
         this.container.PlaceItem(draggedItem.itemInstance, this.x, this.y, w, h);
         draggedItem.originalParent = transform;
+    }
+
+    public void Unhighlight()
+    {
+        ColorSlot(false); // FIX: Make sure the tint gets reset too!
+        if (highlightOutline != null)
+        {
+            highlightOutline.SetActive(false); // Turns the yellow outline off
+        }
     }
 }

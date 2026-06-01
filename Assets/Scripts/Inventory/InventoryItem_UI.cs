@@ -58,13 +58,18 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         Vector2 currentSize = rect.sizeDelta;
         rect.sizeDelta = new Vector2(currentSize.y, currentSize.x);
 
-        if (iconContainer != null) iconContainer.Rotate(0, 0, -90);
+        if (iconContainer != null)
+        {
+            float exactRotation = isVisuallyRotated ? -90f : 0f;
+            iconContainer.localRotation = Quaternion.Euler(0, 0, exactRotation);
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
         isDragging = true;
         originalParent = transform.parent;
+
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         canvasGroup.blocksRaycasts = false;
@@ -81,16 +86,32 @@ public class InventoryItem_UI : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         canvasGroup.blocksRaycasts = true;
         transform.SetParent(originalParent);
         GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+
+        // THE REAL FIX: 
+        // If the drop succeeded, OnDrop made these variables match.
+        // If the drop failed/canceled, they won't match, so it reverts the visuals!
+        if (isVisuallyRotated != itemInstance.isRotated)
+        {
+            RotateVisuals();
+        }
+
+        // Forcefully turn off every single slot highlight on the board
+        InventorySlot_UI[] allSlots = FindObjectsOfType<InventorySlot_UI>();
+        foreach (InventorySlot_UI slot in allSlots)
+        {
+            slot.Unhighlight();
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == actionButton)
         {
-            InventoryContainer myContainer = GetComponentInParent<InventorySlot_UI>().container;
-            if (InventoryContextMenu.Instance != null)
+            InventorySlot_UI parentSlot = GetComponentInParent<InventorySlot_UI>();
+
+            if (parentSlot != null && InventoryContextMenu.Instance != null)
             {
-                InventoryContextMenu.Instance.OpenMenu(itemInstance, myContainer, Input.mousePosition);
+                InventoryContextMenu.Instance.OpenMenu(itemInstance, parentSlot.container, Input.mousePosition);
             }
         }
     }

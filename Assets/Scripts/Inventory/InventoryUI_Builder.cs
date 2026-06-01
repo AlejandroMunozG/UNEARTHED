@@ -91,6 +91,7 @@ public class InventoryUI_Builder : MonoBehaviour
         DrawItems(InventoryManager.Instance.quickSlot1, quickSlot1UISlots, quickSlot1UIPanel.GetComponent<GridLayoutGroup>());
         DrawItems(InventoryManager.Instance.quickSlot2, quickSlot2UISlots, quickSlot2UIPanel.GetComponent<GridLayoutGroup>());
     }
+
     public InventorySlot_UI GetSlotUI(InventoryContainer container, int x, int y)
     {
         // Safety check to make sure we don't look outside the grid
@@ -139,16 +140,37 @@ public class InventoryUI_Builder : MonoBehaviour
                         {
                             itemUI.iconContainer.localRotation = Quaternion.Euler(0, 0, -90);
                         }
+
+                        // THE FIX: We use itemUI to access the iconContainer safely!
+                        if (itemUI.iconContainer != null)
+                        {
+                            itemUI.iconContainer.GetComponent<Image>().sprite = item.data.itemIcon;
+                        }
                     }
 
-                    iconObj.GetComponent<Image>().sprite = item.data.itemIcon;
+                    // --- NEW FIX: Set the outer box AND the inner art explicitly ---
+                    RectTransform parentRect = iconObj.GetComponent<RectTransform>();
 
-                    RectTransform rect = iconObj.GetComponent<RectTransform>();
-                    float width = (item.GetWidth() * layout.cellSize.x) + ((item.GetWidth() - 1) * layout.spacing.x);
-                    float height = (item.GetHeight() * layout.cellSize.y) + ((item.GetHeight() - 1) * layout.spacing.y);
+                    float boxWidth = (item.GetWidth() * layout.cellSize.x) + ((item.GetWidth() - 1) * layout.spacing.x);
+                    float boxHeight = (item.GetHeight() * layout.cellSize.y) + ((item.GetHeight() - 1) * layout.spacing.y);
 
-                    rect.sizeDelta = new Vector2(width, height);
-                    rect.anchoredPosition = Vector2.zero;
+                    parentRect.sizeDelta = new Vector2(boxWidth, boxHeight);
+                    parentRect.anchoredPosition = Vector2.zero;
+
+                    if (itemUI != null && itemUI.iconContainer != null)
+                    {
+                        RectTransform iconRect = itemUI.iconContainer.GetComponent<RectTransform>();
+
+                        // Lock the inner art to its true shape so it never stretches!
+                        if (item.isRotated)
+                        {
+                            iconRect.sizeDelta = new Vector2(boxHeight, boxWidth);
+                        }
+                        else
+                        {
+                            iconRect.sizeDelta = new Vector2(boxWidth, boxHeight);
+                        }
+                    }
                 }
             }
         }
