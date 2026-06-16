@@ -11,11 +11,11 @@ public class PlayerStats : MonoBehaviour
     [Header("Stress Settings")]
     public float maxStress = 100f;
     public float currentStress;
-    [SerializeField] private float stressDecayDelay = 4.0f; 
-    [SerializeField] private float stressDecayRate = 10f; 
+    [SerializeField] private float stressDecayDelay = 4.0f;
+    [SerializeField] private float stressDecayRate = 10f;
     private Coroutine stressCoroutine;
-    [SerializeField] private float highStressThreshold = 90f; 
-    [SerializeField] private float timeBeforeStressDamage = 5f; 
+    [SerializeField] private float highStressThreshold = 90f;
+    [SerializeField] private float timeBeforeStressDamage = 5f;
     [SerializeField] private float stressDamagePerSecond = 1f;
     private Coroutine stressDamageCoroutine;
 
@@ -29,29 +29,19 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private float levelTwoAddStress = 0.01f;
     [SerializeField] private float levelThreeAddStress = 0.1f;
 
-    [Header("Equipment & Battery Settings")]
-    public float maxBattery = 100f;
-    public float currentBattery;
+    [Header("Ooze Vials (Reserves)")]
+    public int currentVials = 0;
 
-    //for later
+    [Header("Hand States")]
+    public bool isHoldingThrowable = false; // Prevents left hand from firing while holding a large item
     public bool isUsingTwoHands = false;
-
 
     private void Start()
     {
-        //initializes player stats
         currentHealth = maxHealth;
         currentStamina = maxStamina;
-        currentBattery = maxBattery;
-
         currentStress = 0;
     }
-
-
-
-    // HEALTH
-
-
 
     public void DecreaseHealth(float amount)
     {
@@ -68,14 +58,7 @@ public class PlayerStats : MonoBehaviour
     private void Die()
     {
         Debug.Log("Joe has Died");
-        //add death logic here
     }
-
-
-
-    // STRESS
-
-
 
     public void IncreaseStress(float amount)
     {
@@ -84,7 +67,6 @@ public class PlayerStats : MonoBehaviour
 
         CheckStressTiers();
 
-        //If stress goes up, interrupt his calming down process and restart the timer
         if (stressCoroutine != null) StopCoroutine(stressCoroutine);
         stressCoroutine = StartCoroutine(DecayStressRoutine());
     }
@@ -97,46 +79,34 @@ public class PlayerStats : MonoBehaviour
         CheckStressTiers();
     }
 
-    //checks stress
     private void CheckStressTiers()
     {
         float stressPercent = (currentStress / maxStress) * 100f;
 
-        
         if (stressPercent >= highStressThreshold && stressDamageCoroutine == null)
         {
             stressDamageCoroutine = StartCoroutine(StressDamageRoutine());
-            Debug.Log("Heart rate spiking! Take cover before you take damage!");
         }
-        
         else if (stressPercent < highStressThreshold && stressDamageCoroutine != null)
         {
             StopCoroutine(stressDamageCoroutine);
             stressDamageCoroutine = null;
-            Debug.Log("Stress returning to safe levels.");
         }
     }
 
     private IEnumerator StressDamageRoutine()
     {
-        
         yield return new WaitForSeconds(timeBeforeStressDamage);
 
-        
         while ((currentStress / maxStress) * 100f >= highStressThreshold)
         {
-            
             DecreaseHealth(stressDamagePerSecond * Time.deltaTime);
-
-            
             yield return null;
         }
 
-        
         stressDamageCoroutine = null;
     }
 
-    //stress decay
     private IEnumerator DecayStressRoutine()
     {
         yield return new WaitForSeconds(stressDecayDelay);
@@ -152,29 +122,19 @@ public class PlayerStats : MonoBehaviour
         stressCoroutine = null;
     }
 
-
-
-    // STAMINA
-
-
-
     public void DecreaseStamina(float amount)
     {
         currentStamina -= amount;
         if (currentStamina < 0) currentStamina = 0;
 
-        //adds stress when stamina drains
         float staminaPercent = (currentStamina / maxStamina) * 100f;
 
-        //Multiply 'amount' by your modular variables so jumping hits hard!
         if (staminaPercent <= 25f) IncreaseStress(amount * levelThreeAddStress);
         else if (staminaPercent <= 50f) IncreaseStress(amount * levelTwoAddStress);
         else if (staminaPercent <= 75f) IncreaseStress(amount * levelOneAddStress);
 
-        //shows tiers
         CheckStaminaTiers();
 
-        //resets regen timer
         if (regenCoroutine != null) StopCoroutine(regenCoroutine);
         regenCoroutine = StartCoroutine(RegenStaminaRoutine());
     }
@@ -182,20 +142,15 @@ public class PlayerStats : MonoBehaviour
     public void IncreaseStamina(float amount)
     {
         currentStamina += amount;
-
-        //caps stamina at 0
         if (currentStamina > maxStamina) currentStamina = maxStamina;
-
         CheckStaminaTiers();
     }
 
     private void CheckStaminaTiers()
     {
-        //checks % of stamina 
         float staminaPercent = (currentStamina / maxStamina) * 100f;
     }
 
-    //delay after stamina is decreased
     private IEnumerator RegenStaminaRoutine()
     {
         yield return new WaitForSeconds(staminaRegenDelay);
@@ -203,31 +158,16 @@ public class PlayerStats : MonoBehaviour
         while (currentStamina < maxStamina)
         {
             currentStamina += staminaRegenRate * Time.deltaTime;
-
             if (currentStamina > maxStamina) currentStamina = maxStamina;
-
             CheckStaminaTiers();
-
             yield return null;
         }
         regenCoroutine = null;
     }
 
-
-
-    // BATTERY
-
-
-
-    public void DecreaseBattery(float amount)
+    public void AddVials(int amount)
     {
-        currentBattery -= amount;
-        if (currentBattery < 0) currentBattery = 0;
-    }
-
-    public void IncreaseBattery(float amount)
-    {
-        currentBattery += amount;
-        if (currentBattery > maxBattery) currentBattery = maxBattery;
+        currentVials += amount;
+        Debug.Log("Picked up vial. Total vials: " + currentVials);
     }
 }

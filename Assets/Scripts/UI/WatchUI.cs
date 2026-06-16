@@ -8,7 +8,9 @@ public class WatchUI : MonoBehaviour
     [Header("Watch UI Elements")]
     [SerializeField] private GameObject watchUIPanel;
     [SerializeField] private PlayerStats playerStats;
-    [SerializeField] private TextMeshProUGUI healthUI, stressUI, staminaUI, lightUI; 
+
+    // UI Elements
+    [SerializeField] private TextMeshProUGUI healthUI, stressUI, staminaUI, lightUI, vialsUI;
     private bool isWatchVisible = false;
 
     private void Start()
@@ -19,7 +21,7 @@ public class WatchUI : MonoBehaviour
 
     private void Update()
     {
-        //reads  player input
+        //reads player input
         if (Input.GetKeyDown(KeyCode.Z)) ToggleWatch();
         if (isWatchVisible) UpdateWatchText();
     }
@@ -28,7 +30,7 @@ public class WatchUI : MonoBehaviour
     {
         //flips bool on/off
         isWatchVisible = !isWatchVisible;
-        watchUIPanel.SetActive(isWatchVisible); 
+        watchUIPanel.SetActive(isWatchVisible);
     }
 
     private void UpdateWatchText()
@@ -37,7 +39,17 @@ public class WatchUI : MonoBehaviour
         healthUI.text = "HP: " + playerStats.currentHealth.ToString("f0");
         stressUI.text = "STR: " + playerStats.currentStress.ToString("f0");
         staminaUI.text = "ST: " + playerStats.currentStamina.ToString("f0");
-        lightUI.text = "BAT: " + playerStats.currentBattery.ToString("f0");
-    }
 
+        // If you created a specific UI text for vials, it uses that
+        if (vialsUI != null)
+        {
+            lightUI.text = ""; // Left blank since global battery is gone
+            vialsUI.text = "VLS: " + playerStats.currentVials.ToString();
+        }
+        else
+        {
+            // Fallback: If you don't have a separate vial text object, use the lightUI slot
+            lightUI.text = "VLS: " + playerStats.currentVials.ToString();
+        }
+    }
 }
