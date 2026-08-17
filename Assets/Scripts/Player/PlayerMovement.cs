@@ -7,12 +7,7 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
 
     [Header("State")]
-    public bool canMove = true; // THE NEW LOCK: Controls WASD and Jumping!
-
-    [Header("Stats Integration")]
-    [SerializeField] private PlayerStats playerStats;
-    [SerializeField] private float staminaDrainRate = 15f;
-    [SerializeField] private float jumpStaminaDrainAmount = 20f;
+    public bool canMove = true; // Controls WASD and Jumping!
 
     [Header("Movement Speeds")]
     [SerializeField] private float walkSpeed = 4f;
@@ -22,7 +17,6 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jumping")]
     [SerializeField] private float jumpHeight = 1.0f;
-    [SerializeField] private float tiredJumpHeight = 1.0f;
 
     [Header("Gravity & Physics")]
     [SerializeField] private float gravity = -19.62f;
@@ -93,14 +87,8 @@ public class PlayerMovement : MonoBehaviour
         // Are we actually pressing WASD?
         bool isMoving = (Mathf.Abs(x) > 0.1f || Mathf.Abs(z) > 0.1f);
 
-        // Are we holding Shift, moving, NOT crouching, and having stamina?
-        bool isSprinting = canMove && Input.GetKey(KeyCode.LeftShift) && isMoving && !desiresCrouch && playerStats.currentStamina > 0;
-
-        if (isSprinting)
-        {
-            // Drain stamina over time
-            playerStats.DecreaseStamina(staminaDrainRate * Time.deltaTime);
-        }
+        // Are we holding Shift, moving, and NOT crouching?
+        bool isSprinting = canMove && Input.GetKey(KeyCode.LeftShift) && isMoving && !desiresCrouch;
 
         // Apply our speeds based on our current state
         ProcessStanceAndSpeed(isSprinting);
@@ -112,19 +100,7 @@ public class PlayerMovement : MonoBehaviour
         // 4. Jumping Logic (LOCKED BY CANMOVE)
         if (canMove && Input.GetButtonDown("Jump") && isGrounded && !desiresCrouch)
         {
-            // Check if we have enough stamina for a full jump
-            if (playerStats.currentStamina >= jumpStaminaDrainAmount)
-            {
-                velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            }
-            else
-            {
-                // Not enough stamina: do the tired jump instead
-                velocity.y = Mathf.Sqrt(tiredJumpHeight * -2f * gravity);
-            }
-
-            // Drain stamina no matter which jump we did!
-            playerStats.DecreaseStamina(jumpStaminaDrainAmount);
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
 
         // 5. Apply Gravity (ALWAYS RUNS)
