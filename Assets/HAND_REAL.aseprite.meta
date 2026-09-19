@@ -1,0 +1,956 @@
+fileFormatVersion: 2
+guid: 8fa9246f107b02542b40d5c8eb0871b9
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 0
+    addSortingGroup: 1
+    addShadowCasters: 0
+  asepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 0
+    addSortingGroup: 1
+    addShadowCasters: 0
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 639234525328296882
+  textureAssetName: 
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData:
+  - name: PINKY_3
+    originalName: 
+    pivot: {x: 1.7407408, y: -9.066668}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 152
+      y: 199
+      width: 27
+      height: 15
+    spriteID: b72deb3f630cf764cb0d08cd18b58cf7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 152, y: 199}
+  - name: PINKY_2
+    originalName: 
+    pivot: {x: 1.1612903, y: -9.200001}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 188
+      y: 161
+      width: 31
+      height: 15
+    spriteID: a93f31aebdcefd8498b4fe770cb487d1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 188, y: 161}
+  - name: PINKY_1
+    originalName: 
+    pivot: {x: 0.96, y: -5.652174}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 155
+      y: 161
+      width: 25
+      height: 23
+    spriteID: 1a1bf4909be8563409c63fc0e095fc98
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 155, y: 161}
+  - name: RING_3
+    originalName: 
+    pivot: {x: 1.6333334, y: -10.733334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 114
+      y: 199
+      width: 30
+      height: 15
+    spriteID: c2489f566c574be4297f8b5da4e56dc6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 114, y: 199}
+  - name: RING_2
+    originalName: 
+    pivot: {x: 1.0666667, y: -6.416667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 170
+      y: 66
+      width: 30
+      height: 24
+    spriteID: dbfa98b3888c0a443b79262c54ace12b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 170, y: 66}
+  - name: RING_1
+    originalName: 
+    pivot: {x: 0.6296296, y: -5.321429}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 120
+      y: 161
+      width: 27
+      height: 28
+    spriteID: 2c54f6f740a4d8943a0c574edee1b68b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 120, y: 161}
+  - name: MIDDLE_3
+    originalName: 
+    pivot: {x: 1, y: -8.636364}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 208
+      y: 66
+      width: 28
+      height: 22
+    spriteID: 6162602194234b8489798893ba400c32
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 208, y: 66}
+  - name: MIDDLE_2
+    originalName: 
+    pivot: {x: 0.3939394, y: -5.933334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 79
+      y: 161
+      width: 33
+      height: 30
+    spriteID: a98d684c99461e24b8ee86366824de48
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 79, y: 161}
+  - name: MIDDLE_1
+    originalName: 
+    pivot: {x: 0.035714287, y: -3.804878}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 180
+      y: 98
+      width: 28
+      height: 41
+    spriteID: f5b63eedd29416d48959380e347b5234
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 180, y: 98}
+  - name: INDEX_3
+    originalName: 
+    pivot: {x: 0.10000001, y: -5.25}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 216
+      y: 98
+      width: 30
+      height: 36
+    spriteID: bd62ab48a38fef64782287b6f63b7413
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 216, y: 98}
+  - name: INDEX_2
+    originalName: 
+    pivot: {x: -0.1851852, y: -5.147059}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 79
+      y: 199
+      width: 27
+      height: 34
+    spriteID: cfc4db463e2f08047b0a55d67bb1dc0f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 79, y: 199}
+  - name: INDEX_1
+    originalName: 
+    pivot: {x: 0.17948718, y: -3.2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 202
+      width: 39
+      height: 45
+    spriteID: 548075104daf398418b0870591449280
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 202}
+  - name: HAND_3
+    originalName: 
+    pivot: {x: 0.6, y: -1.037037}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 92
+      y: 4
+      width: 70
+      height: 81
+    spriteID: e7d94070fbfa5674c9eb5027bf8c874e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 92, y: 4}
+  - name: THUMB_3
+    originalName: 
+    pivot: {x: 1.6842105, y: -2.2549021}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 134
+      y: 98
+      width: 38
+      height: 51
+    spriteID: 02b99602e5d2db044813f5e386f5cd68
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 134, y: 98}
+  - name: THUMB_2
+    originalName: 
+    pivot: {x: 1.2127659, y: -1.6727272}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 79
+      y: 98
+      width: 47
+      height: 55
+    spriteID: e6f913fbf527e1d40857826d94c7ac86
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 79, y: 98}
+  - name: THUMB_1
+    originalName: 
+    pivot: {x: 0.75000006, y: -1.388889}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 170
+      y: 4
+      width: 60
+      height: 54
+    spriteID: b7e0b795b2c07a044a2f77918e89323b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 170, y: 4}
+  - name: HAND_2
+    originalName: 
+    pivot: {x: 0.4925373, y: -0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 98
+      width: 67
+      height: 96
+    spriteID: 6434208a7cf49c64086bcd4a821ab13c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 98}
+  - name: HAND_1
+    originalName: 
+    pivot: {x: 0.2, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 80
+      height: 86
+    spriteID: 76ab3fc3bcb91e742a84df2a3bd2e975
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  spriteSheetImportData: []
+  asepriteLayers:
+  - layerIndex: 1
+    uuid:
+      value0: 2409290339
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: HAND
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 2
+    uuid:
+      value0: 3967577781
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: PINKY_3
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: PINKY_3
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 17
+        y: 136
+        width: 27
+        height: 15
+      spriteId: b72deb3f630cf764cb0d08cd18b58cf7
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 3
+    uuid:
+      value0: 1238694426
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: PINKY_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: PINKY_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 28
+        y: 138
+        width: 31
+        height: 15
+      spriteId: a93f31aebdcefd8498b4fe770cb487d1
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 4
+    uuid:
+      value0: 2804778367
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: PINKY_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: PINKY_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 40
+        y: 130
+        width: 25
+        height: 23
+      spriteId: 1a1bf4909be8563409c63fc0e095fc98
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 5
+    uuid:
+      value0: 2860002592
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: RING_3
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: RING_3
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 15
+        y: 161
+        width: 30
+        height: 15
+      spriteId: c2489f566c574be4297f8b5da4e56dc6
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 6
+    uuid:
+      value0: 2860002591
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: RING_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: RING_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 32
+        y: 154
+        width: 30
+        height: 24
+      spriteId: dbfa98b3888c0a443b79262c54ace12b
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 7
+    uuid:
+      value0: 2860002594
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: RING_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: RING_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 47
+        y: 149
+        width: 27
+        height: 28
+      spriteId: 2c54f6f740a4d8943a0c574edee1b68b
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 8
+    uuid:
+      value0: 3609844345
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: MIDDLE_3
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: MIDDLE_3
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 36
+        y: 190
+        width: 28
+        height: 22
+      spriteId: 6162602194234b8489798893ba400c32
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 9
+    uuid:
+      value0: 3609844344
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: MIDDLE_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: MIDDLE_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 51
+        y: 178
+        width: 33
+        height: 30
+      spriteId: a98d684c99461e24b8ee86366824de48
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 10
+    uuid:
+      value0: 3609844343
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: MIDDLE_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: MIDDLE_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 63
+        y: 156
+        width: 28
+        height: 41
+      spriteId: f5b63eedd29416d48959380e347b5234
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 11
+    uuid:
+      value0: 739015478
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: INDEX_3
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: INDEX_3
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 61
+        y: 189
+        width: 30
+        height: 36
+      spriteId: bd62ab48a38fef64782287b6f63b7413
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 12
+    uuid:
+      value0: 2305099419
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: INDEX_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: INDEX_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 69
+        y: 175
+        width: 27
+        height: 34
+      spriteId: cfc4db463e2f08047b0a55d67bb1dc0f
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 13
+    uuid:
+      value0: 1901814892
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: INDEX_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: INDEX_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 57
+        y: 144
+        width: 39
+        height: 45
+      spriteId: 548075104daf398418b0870591449280
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 14
+    uuid:
+      value0: 1126361975
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: HAND_3
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: HAND_3
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 22
+        y: 84
+        width: 70
+        height: 81
+      spriteId: e7d94070fbfa5674c9eb5027bf8c874e
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 15
+    uuid:
+      value0: 3372937606
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: THUMB_3
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: THUMB_3
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 115
+        width: 38
+        height: 51
+      spriteId: 02b99602e5d2db044813f5e386f5cd68
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 16
+    uuid:
+      value0: 644054251
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: THUMB_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: THUMB_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 7
+        y: 92
+        width: 47
+        height: 55
+      spriteId: e6f913fbf527e1d40857826d94c7ac86
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 17
+    uuid:
+      value0: 2210138192
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: THUMB_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: THUMB_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 19
+        y: 75
+        width: 60
+        height: 54
+      spriteId: b7e0b795b2c07a044a2f77918e89323b
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 18
+    uuid:
+      value0: 1126361976
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: HAND_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: HAND_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 31
+        y: 48
+        width: 67
+        height: 96
+      spriteId: 6434208a7cf49c64086bcd4a821ab13c
+    linkedCells: []
+    parentIndex: 1
+  - layerIndex: 19
+    uuid:
+      value0: 1126361973
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: HAND_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: HAND_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 48
+        y: 0
+        width: 80
+        height: 86
+      spriteId: 76ab3fc3bcb91e742a84df2a3bd2e975
+    linkedCells: []
+    parentIndex: 1
+  platformSettings:
+  - name: Default
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
+  secondarySpriteTextures: []
+  spritePackingTag: 
+  canvasSize: {x: 128, y: 256}
+  previousTextureSize: {x: 256, y: 256}
