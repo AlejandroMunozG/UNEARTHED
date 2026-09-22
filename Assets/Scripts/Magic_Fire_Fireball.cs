@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Magic_Fire_Fireball : MonoBehaviour
+public class Magic_Fire_Fireball : MonoBehaviour, ISpell
 {
     [Header("Fireball Travel Settings")]
     [SerializeField] private Transform objTransform;
@@ -17,7 +17,10 @@ public class Magic_Fire_Fireball : MonoBehaviour
     [SerializeField] private LayerMask obstacleLayers;
     [SerializeField] private LayerMask enemyLayers;
     [SerializeField] private float damageAmt = 50f;
+    [SerializeField] private float magicCastAmount = 10f;
 
+    // Fulfills the ISpell interface requirement
+    public float MagicCastAmount => magicCastAmount;
 
     private void Start()
     {
@@ -28,13 +31,16 @@ public class Magic_Fire_Fireball : MonoBehaviour
     {
         float distanceTraveled = Vector3.Distance(startPos, transform.position);
 
-        //rotates obj
-        objTransform.Rotate(0f, 0f, rotateSpeed * Time.deltaTime);
+        // rotates obj
+        if (objTransform != null)
+        {
+            objTransform.Rotate(0f, 0f, rotateSpeed * Time.deltaTime);
+        }
 
-        //moves obj
+        // moves obj
         transform.Translate(Vector3.forward * projectileSpeed * Time.deltaTime);
 
-        if(distanceTraveled >= projectileRange)
+        if (distanceTraveled >= projectileRange)
         {
             Explosion();
         }
@@ -42,7 +48,7 @@ public class Magic_Fire_Fireball : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if((enemyLayers.value & (1 << other.gameObject.layer)) > 0)
+        if ((enemyLayers.value & (1 << other.gameObject.layer)) > 0)
         {
             Debug.Log("Hit Enemy");
 
@@ -51,19 +57,20 @@ public class Magic_Fire_Fireball : MonoBehaviour
             Explosion();
         }
 
-        if((obstacleLayers.value & (1 << other.gameObject.layer)) > 0)
+        if ((obstacleLayers.value & (1 << other.gameObject.layer)) > 0)
         {
             Debug.Log("Obstacle hit!");
-            
+
             Explosion();
-
         }
-
     }
 
     private void Explosion()
     {
-        Instantiate(explosion, spawnPoint.position, transform.rotation);
+        if (explosion != null && spawnPoint != null)
+        {
+            Instantiate(explosion, spawnPoint.position, transform.rotation);
+        }
 
         Destroy(gameObject);
     }
