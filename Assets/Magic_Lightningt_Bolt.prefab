@@ -52,6 +52,7 @@ MonoBehaviour:
   displayDuration: 0.1
   lightIntensity: 25
   lightRange: 10
+  magicCastAmount: 10
   maxRange: 60
   hitLayers:
     serializedVersion: 2

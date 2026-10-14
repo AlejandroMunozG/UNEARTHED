@@ -37,9 +37,9 @@ public class CastSpell : MonoBehaviour
             float cost = GetSpellCost(leftHandMagic);
 
             if (playerStats != null && playerStats.CurrentMagic >= cost)
-            {
-                isAttackingLeft = true;
+            {             
                 animator.SetTrigger("LeftFire");
+                isAttackingLeft = true;
             }
             else
             {
@@ -53,8 +53,8 @@ public class CastSpell : MonoBehaviour
 
             if (playerStats != null && playerStats.CurrentMagic >= cost)
             {
-                isAttackingRight = true;
                 animator.SetTrigger("RightFire");
+                isAttackingRight = true;
             }
             else
             {
